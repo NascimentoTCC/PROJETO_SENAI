@@ -1,7 +1,7 @@
 -- ============================================
 -- BANCO DE DADOS: SISTEMA SENAI
 -- Versão: 1.0
--- Data: 2025-11-11
+-- Data: 2025-11-12
 -- Descrição: Script completo para importação no phpMyAdmin
 -- ============================================
 
@@ -11,13 +11,13 @@ SET FOREIGN_KEY_CHECKS=0;
 -- ============================================
 -- CRIAR BANCO DE DADOS
 -- ============================================
-DROP DATABASE IF EXISTS sistema_senai;
+DROP DATABASE IF EXISTS projeto_senai;
 
-CREATE DATABASE IF NOT EXISTS sistema_senai 
+CREATE DATABASE IF NOT EXISTS projeto_senai 
 CHARACTER SET utf8mb4 
 COLLATE utf8mb4_unicode_ci;
 
-USE sistema_senai;
+USE projeto_senai;
 
 -- ============================================
 -- TABELA: usuarios
@@ -208,6 +208,7 @@ SET FOREIGN_KEY_CHECKS=1;
 -- INSERÇÃO DE DADOS INICIAIS
 -- ============================================
 
+-- Usuários (senha padrão para todos: senha123)
 INSERT INTO usuarios (nome, email, cpf, telefone, senha, papel, status) VALUES
 ('Administrador', 'admin@senai.br', '12345678901', '11999999999', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin', 'ativo'),
 ('João Silva', 'professor@senai.br', '98765432100', '11988888888', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'professor', 'ativo'),
@@ -216,23 +217,27 @@ INSERT INTO usuarios (nome, email, cpf, telefone, senha, papel, status) VALUES
 ('Ana Costa', 'ana@senai.br', '99988877766', '11955555555', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'professor', 'ativo'),
 ('Carlos Coordenador', 'coordenador@senai.br', '44455566677', '11944444444', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'coordenador', 'ativo');
 
+-- Professores
 INSERT INTO professores (usuario_id, especialidade, carga_horaria_semanal, data_admissao) VALUES
 (2, 'Programação Web', 40, '2020-01-15'),
 (3, 'Banco de Dados', 40, '2019-03-20'),
 (4, 'Redes de Computadores', 30, '2021-06-10'),
 (5, 'Design UI/UX', 40, '2020-09-01');
 
+-- Salas
 INSERT INTO salas (numero, capacidade, tipo, equipamentos, status) VALUES
 ('Lab 101', 30, 'Laboratório', 'Computadores, Projetores, Whiteboard', 'ativa'),
 ('Sala 102', 25, 'Sala Teórica', 'Projetor, Quadro Branco', 'ativa'),
 ('Auditório 201', 100, 'Auditório', 'Projetor 4K, Sistema de Som', 'ativa'),
 ('Lab 102', 20, 'Laboratório', 'Computadores, Câmeras, Lights', 'ativa');
 
+-- Cursos
 INSERT INTO cursos (nome, descricao, turno, carga_horaria_total, duracao_meses, vagas, status, coordenador_id, data_inicio, data_fim) VALUES
 ('Desenvolvimento Web Full Stack', 'Curso completo de desenvolvimento web com foco em tecnologias modernas', 'Manhã', 400, 6, 30, 'ativo', 6, '2025-01-15', '2025-07-15'),
 ('Backend com PHP', 'Especialização em desenvolvimento backend utilizando PHP e frameworks modernos', 'Tarde', 320, 5, 25, 'ativo', 6, '2025-02-01', '2025-07-01'),
 ('Frontend Avançado', 'Curso avançado de frontend com React, Vue e Angular', 'Noite', 360, 6, 28, 'ativo', 6, '2025-01-20', '2025-07-20');
 
+-- Competências
 INSERT INTO competencias (curso_id, nome, carga_horaria, ordem, descricao) VALUES
 (1, 'HTML e CSS', 80, 1, 'Fundamentos de HTML5 e CSS3, layouts responsivos'),
 (1, 'JavaScript Básico', 60, 2, 'Introdução ao JavaScript, DOM e eventos'),
@@ -247,11 +252,13 @@ INSERT INTO competencias (curso_id, nome, carga_horaria, ordem, descricao) VALUE
 (3, 'Vue.js', 80, 3, 'Vue 3, Composition API, Vuex'),
 (3, 'Performance e Otimização', 80, 4, 'Web Performance, PWA, SEO');
 
+-- Turmas
 INSERT INTO turmas (curso_id, codigo, ano, semestre, vagas_disponiveis, status, data_inicio, data_fim) VALUES
 (1, 'WFS-2025-1', 2025, 1, 30, 'aberta', '2025-01-15', '2025-07-15'),
 (2, 'PHP-2025-1', 2025, 1, 25, 'aberta', '2025-02-01', '2025-07-01'),
 (3, 'FEA-2025-1', 2025, 1, 28, 'aberta', '2025-01-20', '2025-07-20');
 
+-- Aulas
 INSERT INTO aulas (turma_id, competencia_id, professor_id, sala_id, data_aula, hora_inicio, hora_fim, status) VALUES
 (1, 1, 1, 1, '2025-01-16', '08:00:00', '12:00:00', 'agendada'),
 (2, 6, 2, 2, '2025-01-16', '13:00:00', '17:00:00', 'agendada'),
@@ -351,4 +358,8 @@ DELIMITER ;
 CREATE INDEX idx_aulas_data_professor ON aulas(data_aula, professor_id, status);
 CREATE INDEX idx_turmas_curso ON turmas(curso_id);
 
+-- ============================================
+-- FIM DO SCRIPT
+-- ============================================
 
+SELECT 'Banco de dados projeto_senai criado com sucesso!' as Mensagem;
